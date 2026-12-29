@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDTP Course – YCTC Habra | Photoshop Assignments</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Hind Siliguri for crisp Bengali text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              950: '#2e1065',
+              900: '#4c1d95',
+              800: '#5b21b6',
+              700: '#6d28d9',
+              600: '#7c3aed',
+              500: '#8b5cf6',
+              200: '#ddd6fe',
+              100: '#ede9fe',
+              50: '#f5f3ff',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar for horizontal assignment pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Visual Reference Preview Mockup Animations & Details */
+    .rain-lines {
+      background-image: repeating-linear-gradient(
+        115deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.32) 10px,
+        rgba(255, 255, 255, 0.32) 11.5px
+      );
+    }
+
+    .chocolate-grid {
+      background-color: #3f1512;
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.45) 100%),
+        linear-gradient(to right, rgba(255,255,255,0.18) 2px, transparent 2px, transparent 58px, rgba(0,0,0,0.4) 58px),
+        linear-gradient(to bottom, rgba(255,255,255,0.18) 2px, transparent 2px, transparent 42px, rgba(0,0,0,0.4) 42px);
+      background-size: 60px 44px;
+    }
+
+    .cube-3d {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      transform-style: preserve-3d;
+      transform: rotateX(-24deg) rotateY(36deg);
+    }
+    .cube-face {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    .cube-front  { transform: translateZ(46px); background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .cube-right  { transform: rotateY(90deg) translateZ(46px); background: linear-gradient(135deg, #10b981, #059669); }
+    .cube-top    { transform: rotateX(90deg) translateZ(46px); background: linear-gradient(135deg, #f59e0b, #ea580c); }
+
+    .perspective-text {
+      transform: perspective(260px) rotateY(-22deg) skewY(4deg);
+    }
+
+    .wave-text-preview {
+      background: linear-gradient(180deg, #facc15 0%, #fb923c 45%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(250, 204, 21, 0.35));
+    }
+
+    .liquid-text-preview {
+      color: #fbbf24;
+      text-shadow:
+        0 2px 0 #b45309,
+        0 4px 6px rgba(0,0,0,0.28),
+        0 0 12px rgba(251, 191, 36, 0.55);
+    }
+
+    /* Smooth fade-in for view transitions */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-card {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+      .print-header-accent {
+        color: #4c1d95 !important;
+        background: #f5f3ff !important;
+        border: 1px solid #ddd6fe !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-brand-200 selection:text-brand-950">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-50 bg-brand-900 text-white shadow-lg border-b border-brand-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo / Title -->
+        <button onclick="showView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 flex items-center justify-center shadow-inner font-extrabold text-lg tracking-tight border border-white/25">
+            Ps
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-sm sm:text-base tracking-wide group-hover:text-brand-200 transition">
+              DDTP COURSE – YCTC HABRA
+            </div>
+            <div class="text-[11px] text-brand-200 font-medium">
+              Adobe Photoshop Practical Manual (Assignments 1–11)
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop Quick Nav -->
+        <div class="hidden md:flex items-center gap-2">
+          <button id="nav-btn-home" onclick="showView('home')" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-brand-900 shadow-sm">
+            Home
+          </button>
+
+          <!-- Assignment Dropdown -->
+          <div class="relative">
+            <button id="dropdown-toggle" onclick="toggleDropdown()" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-brand-800 hover:bg-brand-700 text-white flex items-center gap-1.5 border border-brand-700">
+              <span>Assignments (1–11)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="assignment-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-white text-slate-800 shadow-xl border border-brand-200 py-2 z-50 max-h-96 overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-brand-800 hover:bg-brand-700 text-white focus:outline-none">
+          <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Quick-Jump Pill Bar (Desktop & Tablet) -->
+    <div class="hidden sm:block bg-brand-950/90 border-t border-brand-800">
+      <div id="pill-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-950 border-t border-brand-800 px-4 py-3 space-y-1 max-h-[75vh] overflow-y-auto">
+      <button onclick="showView('home'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-brand-800 transition">
+        Home — Overview
+      </button>
+      <div class="pt-1 pb-1 text-[11px] uppercase tracking-wider text-brand-200 px-3 font-semibold">
+        Select Assignment
+      </div>
+      <div id="mobile-nav-list" class="grid grid-cols-1 gap-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-purple-600 text-white p-6 sm:p-10 shadow-xl">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-fuchsia-400/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-brand-200/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide uppercase">
+            Practical Lab Portal
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            DDTP Course – YCTC Habra<br />
+            <span class="text-brand-200">Adobe Photoshop Practical Assignments</span>
+          </h1>
+          <p class="text-sm sm:text-base text-purple-100 leading-relaxed">
+            Welcome students! Access all <strong>11 Photoshop practical assignments</strong> in one organized portal. Each task includes the original assignment points, a visual reference preview mockup, and added step-by-step menu instructions to help you complete your lab work smoothly.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="showView(1)" class="px-5 py-2.5 rounded-xl bg-white text-brand-900 font-bold text-sm hover:bg-brand-100 transition shadow-md">
+              Start Assignment 1 →
+            </button>
+            <button onclick="showView(10)" class="px-5 py-2.5 rounded-xl bg-brand-700/80 border border-white/25 text-white font-semibold text-sm hover:bg-brand-700 transition">
+              View Assignment 10 (Flex Banner Guide)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center font-extrabold text-xl">
+            11
+          </div>
+          <div>
+            <div class="text-sm font-bold text-brand-950">Assignments</div>
+            <div class="text-xs text-slate-500">Complete DDTP syllabus coverage</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-extrabold text-xl">
+            20+
+          </div>
+          <div>
+            <div class="text-sm font-bold text-brand-950">Practical Tasks</div>
+            <div class="text-xs text-slate-500">Effects, banners, photo grids & Bengali typography</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-fuchsia-100 text-fuchsia-800 flex items-center justify-center font-extrabold text-lg">
+            ⌘
+          </div>
+          <div>
+            <div class="text-sm font-bold text-brand-950">Tool Categories</div>
+            <div class="text-xs text-slate-500">Filters, Layer Styles, Pen Tool, Warp & Print Prep</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid of All 11 Assignments -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-brand-950">
+            Browse Assignments (1–11)
+          </h2>
+          <span class="text-xs font-medium text-brand-700 bg-brand-100 px-3 py-1 rounded-full">
+            Click any card to open
+          </span>
+        </div>
+        <div id="home-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSIGNMENT DETAIL VIEW -->
+    <section id="view-assignment" class="hidden fade-in space-y-6">
+      <!-- Assignment Header -->
+      <div class="print-header-accent bg-white rounded-2xl p-5 sm:p-7 border border-brand-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="detail-badge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-brand-900 text-white">
+              Assignment 1
+            </span>
+            <span class="text-xs font-semibold text-brand-700">
+              DDTP Course – YCTC Habra
+            </span>
+          </div>
+          <h1 id="detail-title" class="text-xl sm:text-3xl font-extrabold text-brand-950 tracking-tight">
+            Assignment Title
+          </h1>
+          <p id="detail-subtitle" class="text-sm text-slate-600">
+            Assignment overview
+          </p>
+        </div>
+
+        <div class="no-print flex items-center gap-2 shrink-0">
+          <button onclick="showView('home')" class="px-4 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-900 text-sm font-semibold transition">
+            ← Home
+          </button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-semibold transition shadow-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span>Print This Assignment</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tasks Container -->
+      <div id="detail-tasks" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <div class="no-print flex items-center justify-between pt-2 gap-3">
+        <button id="btn-prev" class="px-4 py-2.5 rounded-xl bg-white border border-brand-200 hover:bg-brand-100 text-brand-900 font-semibold text-sm transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          ← Previous
+        </button>
+        <span id="page-indicator" class="text-xs sm:text-sm font-semibold text-brand-700">
+          1 / 11
+        </span>
+        <button id="btn-next" class="px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-semibold text-sm transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          Next →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-white border-t border-brand-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+      <div class="font-bold text-brand-900">
+        DDTP Course – YCTC Habra | Photoshop Practical Assignment Portal
+      </div>
+      <div class="text-slate-500">
+        Tip: Use <span class="font-semibold text-brand-700">Print This Assignment</span> for clean lab submission sheets.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Complete dataset for Assignments 1–11
+    const assignmentsData = [
+      {
+        id: 1,
+        shortTitle: "Rainbow & Rain",
+        title: "Photoshop Assignment – 1: Rainbow & Rain Effects",
+        subtitle: "Learn to create natural atmospheric effects using Gradient Tool, Noise, Motion Blur, and Layer Blend Modes.",
+        tasks: [
+          {
+            name: "Task 1: How to apply Rainbow Effect",
+            originalSteps: [
+              "Set Any Image.",
+              "Apply Rainbow Effect."
+            ],
+            addedSteps: [
+              "Open your landscape photo in Photoshop and create a <strong>New Layer</strong> above the background.",
+              "Select the <strong>Gradient Tool (G)</strong>, click the gradient bar, and choose the <strong>Spectrum / Transparent Rainbow</strong> preset.",
+              "Choose the <strong>Radial</strong> or <strong>Linear</strong> gradient option and drag an arc across the sky area on the new layer.",
+              "Go to <strong>Filter &gt; Blur &gt; Gaussian Blur</strong> (Radius ~15–25 px) to soften the rainbow edges.",
+              "Change the layer <strong>Blend Mode</strong> to <strong>Screen</strong> or <strong>Overlay</strong>, then lower <strong>Opacity</strong> (40–65%) and erase extra parts with a soft Eraser Tool."
+            ],
+            shortcuts: ["G: Gradient Tool", "Ctrl + Shift + N: New Layer", "E: Soft Eraser"],
+            previewHtml: `
+              <div class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-500 flex items-end justify-center">
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border-[14px] border-red-400/50 blur-[1px]"></div>
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full border-[12px] border-yellow-300/55 blur-[1px]"></div>
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full border-[12px] border-emerald-400/50 blur-[1px]"></div>
+                <div class="absolute top-3 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full border-[12px] border-blue-500/45 blur-[1px]"></div>
+                <div class="relative z-10 w-full h-16 bg-gradient-to-t from-emerald-800 via-emerald-600 to-transparent flex items-center justify-center">
+                  <span class="text-white font-bold text-sm drop-shadow">Rainbow Arc over Landscape</span>
+                </div>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: How to create Rain Effects",
+            originalSteps: [
+              "Resize Any Image.",
+              "Apply Motion Blur.",
+              "Create Rain Effect."
+            ],
+            addedSteps: [
+              "Open and resize your image via <strong>Image &gt; Image Size</strong> if needed.",
+              "Create a <strong>New Layer</strong> above your image and fill it with solid <strong>Black (#000000)</strong>.",
+              "Go to <strong>Filter &gt; Noise &gt; Add Noise</strong> (Amount: ~100–150%, Distribution: <strong>Gaussian</strong>, check <strong>Monochromatic</strong>).",
+              "Apply <strong>Filter &gt; Blur &gt; Motion Blur</strong> (Angle: <strong>65°</strong>, Distance: <strong>20–35 px</strong>) to turn dots into falling rain streaks.",
+              "Set the rain layer's <strong>Blend Mode</strong> to <strong>Screen</strong> so only the white rain lines show.",
+              "Press <strong>Ctrl + L</strong> (Levels) and drag the black/white sliders slightly inward to adjust rain intensity."
+            ],
+            shortcuts: ["Alt + Backspace: Fill Foreground", "Ctrl + L: Levels"],
+            previewHtml: `
+              <div class="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-slate-800 via-blue-900 to-cyan-800 flex items-center justify-center">
+                <div class="absolute inset-0 rain-lines"></div>
+                <div class="relative z-10 text-center px-4">
+                  <div class="text-white font-extrabold text-lg tracking-wide drop-shadow">Motion Blur Rain Effect</div>
+                  <div class="text-cyan-200 text-xs mt-1">65° Angle • Screen Blend Mode</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Cadbury & Reflection",
+        title: "Photoshop Assignment – 2: Cadbury 3D & Reflection Effects",
+        subtitle: "Master Layer Styles (Bevel & Emboss), Liquify deformation, Flip Vertical transformations, and water ripples.",
+        tasks: [
+          {
+            name: "Task 1: How to Make Cadbury Effects",
+            originalSteps: [
+              "Apply Bevel & Emboss Effect.",
+              "Change Text Style.",
+              "Use Layer Via Copy.",
+              "Apply Liquify."
+            ],
+            addedSteps: [
+              "Create a dark chocolate brown canvas (e.g., <strong>#3f1512</strong>) and draw a rectangular block grid on a new layer.",
+              "Double-click the block layer to open <strong>Layer &gt; Layer Style &gt; Bevel &amp; Emboss</strong> and increase Depth &amp; Size to give each chocolate bar crisp 3D beveled edges.",
+              "Select the <strong>Type Tool (T)</strong> and type <strong>“Cadbury”</strong> in a flowing script font, tilted slightly, then apply subtle <strong>Bevel &amp; Emboss</strong>.",
+              "Duplicate the block and text using <strong>Ctrl + J</strong> (Layer Via Copy) to fill the full chocolate bar pattern.",
+              "<em>Optional:</em> Rasterize a chocolate layer and open <strong>Filter &gt; Liquify</strong> to gently warp the surface for a melting effect."
+            ],
+            shortcuts: ["T: Type Tool", "Ctrl + J: Layer Via Copy", "Shift + Ctrl + X: Liquify"],
+            previewHtml: `
+              <div class="relative w-full h-48 rounded-xl overflow-hidden chocolate-grid flex items-center justify-center shadow-inner">
+                <div class="grid grid-cols-3 gap-2 w-full h-full p-2">
+                  <div class="border border-white/15 bg-black/10 rounded flex items-center justify-center italic text-amber-100/70 font-serif text-sm -rotate-12">Cadbury</div>
+                  <div class="border border-white/15 bg-black/10 rounded flex items-center justify-center italic text-amber-100/70 font-serif text-sm -rotate-12">Cadbury</div>
+                  <div class="border border-white/15 bg-black/10 rounded flex items-center justify-center italic text-amber-100/70 font-serif text-sm -rotate-12">Cadbury</div>
+                  <div class="border border-white/15 bg-black/10 rounded flex items-center justify-center italic text-amber-100/70 font-serif text-sm -rotate-12">Cadbury</div>
+                  <div class="border border-white/25 bg-black/15 rounded flex items-center justify-center italic text-amber-100 font-bold font-serif text-base -rotate-12 shadow">Cadbury</div>
+                  <div class="border border-white/15 bg-black/10 rounded flex items-center justify-center italic text-amber-100/70 font-serif text-sm -rotate-12">Cadbury</div>
+                </div>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: How to set Reflection Effect",
+            originalSteps: [
+              "Set Vertically Image.",
+              "Create Reflection Effect."
+            ],
+            addedSteps: [
+              "Open your landscape image and go to <strong>Image &gt; Canvas Size</strong>. Double the <strong>Height</strong> and set the Anchor arrow to the <strong>top-center</strong> so blank space appears below.",
+              "Duplicate the image layer (<strong>Ctrl + J</strong>) and go to <strong>Edit &gt; Transform &gt; Flip Vertical</strong>.",
+              "Move the flipped layer directly beneath the original image using the <strong>Move Tool (V)</strong>.",
+              "Apply <strong>Filter &gt; Distort &gt; Ripple</strong> or <strong>Wave</strong> to simulate gentle water ripples on the reflection layer.",
+              "Lower Opacity slightly (75–85%) and blend the horizon line smoothly with a soft brush or layer mask."
+            ],
+            shortcuts: ["Alt + Ctrl + C: Canvas Size", "V: Move Tool"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl overflow-hidden flex flex-col">
+                <div class="h-1/2 bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-600 flex items-end justify-center pb-1">
+                  <span class="text-white font-bold text-xs drop-shadow">Original Mountain &amp; Sky</span>
+                </div>
+                <div class="h-1/2 bg-gradient-to-b from-emerald-700/90 via-sky-400/75 to-sky-200/80 relative flex items-start justify-center pt-1">
+                  <div class="absolute inset-0 opacity-30" style="background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255,255,255,0.45) 4px, rgba(255,255,255,0.45) 6px);"></div>
+                  <span class="relative z-10 text-white/80 font-bold text-xs scale-y-[-1]">Flipped Water Reflection</span>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Perspective & 3D Cube",
+        title: "Photoshop Assignment – 3: Perspective Text & 3D Cube",
+        subtitle: "Work with 3D spatial illusion using Perspective Transform, Distort, Stroke borders, and Drop Shadows.",
+        tasks: [
+          {
+            name: "Task 1: How to create Photoshop Perspective Effects",
+            originalSteps: [
+              "Set Image Perspective Type.",
+              "Apply Pencil Tool.",
+              "Use DropShadow Effect."
+            ],
+            addedSteps: [
+              "Create a rich dark green canvas and type bold text (e.g., <strong>“PHOTOSHOP”</strong>).",
+              "Right-click the text layer and select <strong>Rasterize Type</strong> (or Convert to Smart Object in newer versions).",
+              "Go to <strong>Edit &gt; Transform &gt; Perspective</strong> and drag the right corner handles inward to create depth.",
+              "Duplicate the layer, flip it vertically, place it underneath, and reduce Opacity with a soft vertical fade mask for a glossy reflection.",
+              "Use the <strong>Pencil Tool</strong> or highlight layer for crisp 3D edges and add <strong>Layer &gt; Layer Style &gt; Drop Shadow</strong>."
+            ],
+            shortcuts: ["Ctrl + T: Free Transform", "B / Pencil Tool: Crisp edges"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-emerald-900 flex flex-col items-center justify-center overflow-hidden">
+                <div class="perspective-text text-center leading-none">
+                  <div class="text-3xl font-black tracking-tight bg-gradient-to-b from-rose-500 via-amber-400 to-yellow-300 bg-clip-text text-transparent drop-shadow-[3px_3px_0_rgba(255,255,255,0.4)]">
+                    PHOTOSHOP
+                  </div>
+                  <div class="text-3xl font-black tracking-tight text-white/20 scale-y-[-0.8] -mt-1 blur-[0.5px]">
+                    PHOTOSHOP
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: How to make 3D Cube Effects",
+            originalSteps: [
+              "Name the Effect as - 'CUBE'",
+              "Using Distort Option.",
+              "Apply Border Style."
+            ],
+            addedSteps: [
+              "Open a warm cream/beige canvas and place <strong>3 different photos</strong> on separate layers.",
+              "Select each photo layer one by one and go to <strong>Edit &gt; Transform &gt; Distort</strong>.",
+              "Drag the 4 corners of each photo so they snap neatly together as the <strong>Top, Left, and Right</strong> faces of a 3D isometric cube.",
+              "Apply a thin white border using <strong>Layer &gt; Layer Style &gt; Stroke</strong> (2–4 px, Inside).",
+              "Create a new layer underneath the cube, draw a soft black oval brush/ellipse, blur it slightly with <strong>Gaussian Blur</strong>, and reduce Opacity for the ground shadow."
+            ],
+            shortcuts: ["Edit > Transform > Distort", "Layer > Layer Style > Stroke"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-amber-100 flex flex-col items-center justify-center gap-3 overflow-hidden">
+                <div class="cube-3d">
+                  <div class="cube-face cube-front">Photo 1</div>
+                  <div class="cube-face cube-right">Photo 2</div>
+                  <div class="cube-face cube-top">Photo 3</div>
+                </div>
+                <div class="w-28 h-3 rounded-full bg-black/25 blur-sm mt-2"></div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "India Arc & Bengali Tips",
+        title: "Photoshop Assignment – 4: Arc Text & Bengali Health Poster",
+        subtitle: "Combine tricolor gradients, Warp Text styles, Fill Opacity tricks, and Bijoy Bangla typography.",
+        tasks: [
+          {
+            name: "Task 1: How to Apply Text Effects (INDIA)",
+            originalSteps: [
+              "Apply Three Gradient Color",
+              "Type The Text Arc Type & Apply Fill Effect"
+            ],
+            addedSteps: [
+              "Fill the background with a <strong>3-color gradient</strong> (Saffron Orange, White, and Green) using the Gradient Tool.",
+              "Type <strong>“INDIA”</strong> in a bold, wide uppercase font.",
+              "Click the <strong>Create Warped Text</strong> icon in the top options bar, select <strong>Arc</strong>, and adjust the Bend slider.",
+              "Set the text layer's <strong>Fill</strong> (not Opacity) to <strong>0%</strong> so the gradient shines through transparently.",
+              "Apply <strong>Layer &gt; Layer Style &gt; Bevel &amp; Emboss</strong> plus a subtle <strong>Stroke / Outer Glow</strong> to create a raised glass/embossed letter look."
+            ],
+            shortcuts: ["Fill: 0% (for glass text)", "Warp Text > Arc"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-gradient-to-r from-orange-500 via-white to-green-500 flex items-center justify-center overflow-hidden">
+                <svg viewBox="0 0 360 120" class="w-full max-w-xs">
+                  <defs>
+                    <path id="indiaArc" d="M 30 95 Q 180 25 330 95" fill="transparent" />
+                  </defs>
+                  <text font-size="48" font-weight="900" fill="none" stroke="#1e293b" stroke-width="2.5" letter-spacing="6">
+                    <textPath href="#indiaArc" startOffset="50%" text-anchor="middle">INDIA</textPath>
+                  </text>
+                </svg>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: Bengali Health Tips Poster",
+            originalSteps: [
+              "1. Using Bengali Font (Bijoy Bangla)"
+            ],
+            addedSteps: [
+              "Create a soft yellow-to-pink pastel gradient background canvas.",
+              "Arrange clean cutout images of ginger, cardamom, cloves, cherry, and mango across the top area.",
+              "Switch your keyboard layout to <strong>Bijoy Bangla / ANSI</strong> (e.g., SutonnyMJ font) in Photoshop.",
+              "Type the heading <strong>“শরীর ভালো রাখতে ৫টি স্বাস্থ্য টিপস”</strong> with bold contrasting colors and a white Stroke/Drop Shadow.",
+              "Draw 5 <strong>Rounded Rectangle Shapes</strong> stacked vertically with colored Strokes and place each numbered tip inside."
+            ],
+            shortcuts: ["Ctrl + Alt + B (Bijoy Classic toggle)", "U: Rounded Rectangle Tool"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-gradient-to-b from-amber-100 via-orange-50 to-rose-100 p-3 flex flex-col justify-center items-center font-bengali">
+                <div class="text-sm sm:text-base font-extrabold text-red-600 drop-shadow-sm text-center">
+                  শরীর ভালো রাখতে ৫টি স্বাস্থ্য টিপস
+                </div>
+                <div class="w-full max-w-[240px] mt-2 space-y-1 text-[10px] font-bold">
+                  <div class="bg-white/90 border border-emerald-500 rounded-full px-2.5 py-0.5 text-slate-800">১. ঠান্ডা ও কাশিতে <span class="text-red-600">লবঙ্গ</span> খান</div>
+                  <div class="bg-white/90 border border-purple-600 rounded-full px-2.5 py-0.5 text-slate-800">২. মুখের দুর্গন্ধ দূর করতে <span class="text-purple-700">এলাচ</span> খান</div>
+                  <div class="bg-white/90 border border-orange-500 rounded-full px-2.5 py-0.5 text-slate-800">৩. বমিভাব দূর করতে <span class="text-orange-600">আদা</span> খান</div>
+                  <div class="bg-white/90 border border-rose-500 rounded-full px-2.5 py-0.5 text-slate-800">৪. ঘুমের সমস্যায় <span class="text-blue-700">চেরি ফল</span> খান</div>
+                  <div class="bg-white/90 border border-amber-500 rounded-full px-2.5 py-0.5 text-slate-800">৫. ত্বক মসৃণ রাখতে <span class="text-red-600">আম</span> খান</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "Kurta & Product Ad",
+        title: "Photoshop Assignment – 5: Fashion & Product Advertisements",
+        subtitle: "Design commercial e-commerce banners using image rotation, framed borders, Custom Shapes, and the Pen Tool.",
+        tasks: [
+          {
+            name: "Task 1: Trendy Styles Kurta Banner",
+            originalSteps: [
+              "1. Text Style",
+              "2. Rotate Image & Set one by one.",
+              "3. Apply Border over the Image."
+            ],
+            addedSteps: [
+              "Create a soft pastel peach/pink square promotional canvas.",
+              "Add bold headline text <strong>“TRENDY STYLES”</strong> with Stroke and Drop Shadow, plus price highlight <strong>“FROM ₹299”</strong>.",
+              "Place 3 fashion/kurta photos on separate layers.",
+              "Apply a thick white photo-frame border to each image via <strong>Layer &gt; Layer Style &gt; Stroke</strong> (Size: 6–10 px, Position: Inside).",
+              "Press <strong>Ctrl + T</strong> on the left and right image layers to tilt them slightly outward for a dynamic collage layout."
+            ],
+            shortcuts: ["Ctrl + T: Rotate & Scale", "Layer Style > Stroke"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-orange-50 border border-orange-200 p-3 flex flex-col items-center justify-between overflow-hidden">
+                <div class="text-center leading-tight">
+                  <div class="font-extrabold text-yellow-400 text-sm tracking-wide" style="-webkit-text-stroke: 0.8px #111827;">TRENDY STYLES</div>
+                  <div class="text-[11px] font-bold text-sky-600">FROM ₹299</div>
+                </div>
+                <div class="flex items-center justify-center -space-x-2 pb-1">
+                  <div class="w-16 h-24 bg-pink-500 border-4 border-white shadow-md -rotate-6 rounded-sm flex items-center justify-center text-white text-[10px] font-bold">Kurta 1</div>
+                  <div class="w-16 h-28 bg-emerald-700 border-4 border-white shadow-lg z-10 rounded-sm flex items-center justify-center text-white text-[10px] font-bold">Kurta 2</div>
+                  <div class="w-16 h-24 bg-purple-600 border-4 border-white shadow-md rotate-6 rounded-sm flex items-center justify-center text-white text-[10px] font-bold">Kurta 3</div>
+                </div>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: Horlicks Growth PLUS Product Ad",
+            originalSteps: [
+              "Type Text Bold Type.",
+              "Draw Custom Shape.",
+              "Use Pen Tool."
+            ],
+            addedSteps: [
+              "Place the main subject/product cutout on the right side of a clean white canvas.",
+              "Use the <strong>Pen Tool (P)</strong> to draw a smooth curved yellow/orange shape behind the subject.",
+              "Select the <strong>Custom Shape Tool (U)</strong> (Polygon / Hexagon) to create nutritional benefit badges and icons on the left.",
+              "Use bold sans-serif typography for <strong>“Growth PLUS”</strong> with subtle orange and navy gradients."
+            ],
+            shortcuts: ["P: Pen Tool", "U: Custom Shape Tool"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-white border border-slate-200 relative overflow-hidden flex items-center p-4">
+                <div class="absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-amber-400"></div>
+                <div class="relative z-10 space-y-1.5">
+                  <div class="text-xs italic font-bold text-blue-900">Horlicks</div>
+                  <div class="text-xl font-black text-orange-500 leading-none">Growth</div>
+                  <div class="text-xl font-black text-blue-900 leading-none">PLUS</div>
+                  <div class="flex gap-1.5 pt-1">
+                    <span class="px-2 py-0.5 rounded bg-blue-900 text-white text-[9px] font-bold">Bone</span>
+                    <span class="px-2 py-0.5 rounded bg-blue-900 text-white text-[9px] font-bold">Weight</span>
+                    <span class="px-2 py-0.5 rounded bg-blue-900 text-white text-[9px] font-bold">Immune</span>
+                  </div>
+                </div>
+                <div class="relative z-10 ml-auto bg-white/85 px-2.5 py-2 rounded-lg text-[10px] font-bold text-amber-800 shadow">
+                  Pen Tool Curve
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "Lens Flare & BG Change",
+        title: "Photoshop Assignment – 6: Lens Flare & Background Replacement",
+        subtitle: "Generate dramatic optical light flares and master clean photo background removal with realistic shadows.",
+        tasks: [
+          {
+            name: "Task 1: Create Lens Effect in Photoshop Canvas",
+            originalSteps: [
+              "1. Create Lens Effect in Photoshop Canvas"
+            ],
+            addedSteps: [
+              "Create a new canvas and fill it with a dark purple or black radial gradient background.",
+              "Go to <strong>Filter &gt; Render &gt; Lens Flare</strong>.",
+              "Choose your preferred <strong>Lens Type</strong> (e.g., 50–300mm Zoom or 105mm Prime) and adjust <strong>Brightness</strong>.",
+              "Click inside the preview box to position the light flare source near the top-left corner, then click <strong>OK</strong>."
+            ],
+            shortcuts: ["Filter > Render > Lens Flare"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-gradient-to-br from-fuchsia-950 via-purple-950 to-slate-950 relative overflow-hidden flex items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-white shadow-[0_0_50px_24px_rgba(244,114,182,0.8)] absolute top-8 left-12"></div>
+                <div class="w-28 h-28 rounded-full border border-pink-400/35 absolute top-2 left-6"></div>
+                <div class="w-12 h-12 rounded-full bg-fuchsia-400/25 absolute bottom-10 right-24"></div>
+                <div class="w-20 h-20 rounded-full bg-indigo-400/20 border border-white/15 absolute bottom-2 right-10"></div>
+                <span class="relative z-10 text-purple-100 text-xs font-semibold tracking-wider mt-20">Render &gt; Lens Flare Effect</span>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: Change Background & Apply Shadow",
+            originalSteps: [
+              "1. How to Change Background",
+              "2. Apply Shadow"
+            ],
+            addedSteps: [
+              "Open the subject photo and select the person cleanly using the <strong>Quick Selection Tool</strong>, <strong>Magic Wand</strong>, or <strong>Pen Tool</strong>.",
+              "Copy (<strong>Ctrl + C</strong>) the selected subject and paste (<strong>Ctrl + V</strong>) onto a new garden/nature background image.",
+              "Duplicate the subject layer below the main cutout, fill it with solid <strong>Black</strong>, and distort it flat onto the grass.",
+              "Apply <strong>Filter &gt; Blur &gt; Gaussian Blur</strong> and lower <strong>Opacity</strong> (35–50%) to create a natural ground shadow."
+            ],
+            shortcuts: ["W: Quick Selection / Magic Wand", "Ctrl + C / V: Copy & Paste"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl overflow-hidden grid grid-cols-2 border border-slate-200">
+                <div class="bg-slate-200 flex flex-col items-center justify-center p-2">
+                  <div class="w-10 h-10 rounded-full bg-slate-500"></div>
+                  <div class="w-12 h-16 rounded-t-xl bg-blue-600 mt-1"></div>
+                  <span class="mt-2 px-2 py-0.5 bg-slate-900 text-white text-[10px] font-bold rounded">Before</span>
+                </div>
+                <div class="bg-gradient-to-b from-sky-400 to-emerald-600 flex flex-col items-center justify-center p-2 relative">
+                  <div class="w-10 h-10 rounded-full bg-slate-700 relative z-10"></div>
+                  <div class="w-12 h-16 rounded-t-xl bg-blue-700 mt-1 relative z-10"></div>
+                  <div class="w-16 h-3 rounded-full bg-black/40 blur-[2px] -mt-1"></div>
+                  <span class="mt-1 px-2 py-0.5 bg-brand-900 text-white text-[10px] font-bold rounded">After + Shadow</span>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "Education Banner",
+        title: "Photoshop Assignment – 7: Computer Education Promotional Banner",
+        subtitle: "Build a multi-layer corporate flyer using Pen Tool curves, circular Clipping Masks, and layer merging.",
+        tasks: [
+          {
+            name: "Task 1: Computer Education Promotional Banner",
+            originalSteps: [
+              "1. Type Text Different Layer",
+              "2. Use Custom Shape Tool",
+              "3. Set Image over the Circle",
+              "4. All Layer Merge",
+              "5. Create Banner."
+            ],
+            addedSteps: [
+              "Start with a crisp white canvas and use the <strong>Pen Tool</strong> to draw a vibrant curved orange accent shape on the right side.",
+              "Draw <strong>3 Ellipse / Circle shapes</strong> along the curve using the Ellipse Tool (U) with thick white Strokes.",
+              "Place a student photo layer directly <strong>above each circle</strong>, right-click the photo layer, and choose <strong>Create Clipping Mask (Ctrl + Alt + G)</strong>.",
+              "Type the institute heading, offered courses checklist, and contact number on <strong>separate text layers</strong>.",
+              "Save your editable <code>.PSD</code> copy first, then flatten/finish with <strong>Layer &gt; Merge Visible</strong>."
+            ],
+            shortcuts: ["Ctrl + Alt + G: Clipping Mask", "Shift + Ctrl + E: Merge Visible"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-white border border-orange-200 relative overflow-hidden p-4 flex items-center justify-between">
+                <div class="absolute right-0 top-0 bottom-0 w-1/2 bg-orange-500 rounded-l-[80px]"></div>
+                <div class="relative z-10 space-y-1">
+                  <div class="text-sm font-black text-slate-900 leading-tight">BEST<br><span class="text-orange-600">COMPUTER</span><br>EDUCATION</div>
+                  <div class="text-[10px] text-slate-600 pt-1">✓ Course 01<br>✓ Course 02<br>✓ Course 03</div>
+                </div>
+                <div class="relative z-10 flex flex-col gap-1.5 items-end pr-2">
+                  <div class="w-11 h-11 rounded-full bg-purple-200 border-2 border-white shadow flex items-center justify-center text-[9px] font-bold text-brand-900">Img 1</div>
+                  <div class="w-12 h-12 rounded-full bg-sky-200 border-2 border-white shadow flex items-center justify-center text-[9px] font-bold text-sky-900 mr-5">Img 2</div>
+                  <div class="w-11 h-11 rounded-full bg-amber-200 border-2 border-white shadow flex items-center justify-center text-[9px] font-bold text-amber-900">Img 3</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: "A4 Grid & Paste Into",
+        title: "Photoshop Assignment – 8: A4 Passport Grid & Image Inside Text",
+        subtitle: "Prepare print-ready A4 passport photo sheets and mask landscapes inside bold typography using Paste Into.",
+        tasks: [
+          {
+            name: "Task 1: A4 Size Passport Photo Grid",
+            originalSteps: [
+              "1. Create A4 Page.",
+              "2. Change Stroke size.",
+              "3. Apply Crop Tool.",
+              "4. Create A4 size Photo."
+            ],
+            addedSteps: [
+              "Open the portrait photo and select the <strong>Crop Tool (C)</strong>. Set dimensions to passport ratio (e.g., <strong>3.5 cm × 4.5 cm</strong> at <strong>300 DPI</strong>).",
+              "Select all (<strong>Ctrl + A</strong>) and go to <strong>Edit &gt; Stroke</strong> (Width: <strong>2–4 px</strong>, Color: Black, Inside) to add a clean cut border.",
+              "Create a new <strong>A4 document</strong> (<strong>210 × 297 mm</strong>, 300 DPI, White background).",
+              "Drag the cropped photo onto the A4 sheet, hold <strong>Alt + Drag</strong> to duplicate evenly across rows and columns, and align nicely."
+            ],
+            shortcuts: ["C: Crop Tool", "Alt + Drag: Duplicate Photo", "Ctrl + A: Select All"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-slate-200 flex items-center justify-center p-3">
+                <div class="w-36 h-40 bg-white shadow-md p-2 grid grid-cols-4 grid-rows-4 gap-1 border border-slate-300">
+                  ${Array(16).fill('<div class="bg-brand-100 border border-slate-700/70 rounded-[1px] flex items-center justify-center"><div class="w-2.5 h-2.5 rounded-full bg-brand-700/70"></div></div>').join('')}
+                </div>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: Image Inside Text (“YOUTH”)",
+            originalSteps: [
+              "1. Set Any Image over The Text",
+              "2. Apply Paste Into option"
+            ],
+            addedSteps: [
+              "Create a solid <strong>Black</strong> background canvas and type bold uppercase <strong>“YOUTH”</strong>.",
+              "Hold <strong>Ctrl</strong> and click the <strong>Text layer thumbnail</strong> in the Layers panel to load the letter selection.",
+              "Open your landscape/nature image, press <strong>Ctrl + A</strong> then <strong>Ctrl + C</strong> to copy it.",
+              "Return to the text canvas and press <strong>Edit &gt; Paste Special &gt; Paste Into (Ctrl + Shift + V)</strong>.",
+              "Duplicate the text layer, flip vertically, and lower Opacity to create a subtle reflection below."
+            ],
+            shortcuts: ["Ctrl + Click Thumbnail: Load Selection", "Ctrl + Shift + V: Paste Into"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-black flex flex-col items-center justify-center overflow-hidden">
+                <div class="text-5xl font-black tracking-widest bg-gradient-to-tr from-blue-600 via-sky-300 to-emerald-400 bg-clip-text text-transparent border-white leading-none" style="-webkit-text-stroke: 1px rgba(255,255,255,0.65);">
+                  YOUTH
+                </div>
+                <div class="text-5xl font-black tracking-widest bg-gradient-to-b from-blue-400/35 to-transparent bg-clip-text text-transparent scale-y-[-0.85] -mt-1 leading-none">
+                  YOUTH
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 9,
+        shortTitle: "Blur Text & Poster",
+        title: "Photoshop Assignment – 9: Blur Text & Habra Youth Banner",
+        subtitle: "Create vertical motion blur typography and crisp split-layout promotional posters using Pen & Custom Shape tools.",
+        tasks: [
+          {
+            name: "Task 1: BLUR Text Effect",
+            originalSteps: [
+              "1. Apply Blur Effect Any Text"
+            ],
+            addedSteps: [
+              "Create a solid <strong>Black</strong> background canvas and type <strong>“BLUR”</strong> in bold white uppercase letters.",
+              "Duplicate the text layer (<strong>Ctrl + J</strong>) and place the copy <strong>below</strong> the sharp original text.",
+              "Rasterize the duplicate layer and go to <strong>Filter &gt; Blur &gt; Motion Blur</strong>.",
+              "Set <strong>Angle: 90°</strong> (vertical) and increase <strong>Distance</strong> (40–70 px). Lower Opacity slightly for a glowing trail."
+            ],
+            shortcuts: ["Filter > Blur > Motion Blur (90°)"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-black flex items-center justify-center overflow-hidden relative">
+                <div class="text-5xl font-black tracking-widest text-white/35 blur-[3px] scale-y-150">BLUR</div>
+                <div class="absolute text-5xl font-black tracking-widest text-white">BLUR</div>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: HABRA YOUTH Banner & Poster Design",
+            originalSteps: [
+              "1. Use Pen Tool & Custom Shape Tool",
+              "2. Create Banner"
+            ],
+            addedSteps: [
+              "Use the <strong>Pen Tool (P)</strong> to draw a smooth curved split background in vibrant red and clean white.",
+              "Add bold red heading <strong>“HABRA”</strong> and image-filled <strong>“YOUTH”</strong> text on the white upper section.",
+              "Place a circular clipped nature photo with a crisp white Stroke border on the right.",
+              "Use the <strong>Custom Shape Tool (U)</strong> to add arrow bullet shapes beside each listed feature."
+            ],
+            shortcuts: ["P: Pen Tool", "U: Custom Shape Tool (Arrows)"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-red-600 relative overflow-hidden p-4 flex items-center justify-between">
+                <div class="absolute -top-12 -left-10 w-64 h-40 bg-white rounded-full"></div>
+                <div class="relative z-10 flex flex-col justify-between h-full">
+                  <div>
+                    <div class="text-sm font-black text-red-600 leading-none">HABRA</div>
+                    <div class="text-xl font-black text-blue-800 leading-tight">YOUTH</div>
+                  </div>
+                  <div class="text-[10px] text-white font-semibold space-y-0.5">
+                    <div>➤ Visually Appealing Layout</div>
+                    <div>➤ Bold &amp; Readable Typography</div>
+                    <div>➤ Strategic Use of Color</div>
+                  </div>
+                </div>
+                <div class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-b from-blue-900 to-sky-400 border-4 border-white shadow-lg flex items-center justify-center text-white text-[10px] font-bold">
+                  Nature Circle
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 10,
+        shortTitle: "Bengali Flex Banner",
+        title: "Photoshop Assignment – 10: Vertical Bengali Shop Flex Banner",
+        subtitle: "Added practical step-by-step instructions for creating the “আইসল্যান্ড আমূল স্টোর” commercial flex banner.",
+        tasks: [
+          {
+            name: "Task 1: Bengali Shop Vertical Flex Banner (আইসল্যান্ড আমূল স্টোর)",
+            originalSteps: [
+              "Note: The original Word file contained only the reference banner image without written steps. Complete practical instructions have been added below."
+            ],
+            addedSteps: [
+              "<strong>Set Vertical Flex Canvas:</strong> Create a new document in Photoshop sized for vertical flex printing (e.g., <strong>2 × 4 ft</strong> or <strong>3 × 6 ft</strong> at <strong>72–150 DPI</strong>, CMYK color mode for print).",
+              "<strong>Header &amp; Shop Name (Bengali Font):</strong> Switch to <strong>Bijoy Bangla / Avro</strong> and type bold display headings like <strong>“আইসল্যান্ড আমূল স্টোর”</strong> inside a curved blue banner shape. Apply bright yellow/white text with thick contrasting <strong>Stroke</strong> and <strong>Outer Glow</strong>.",
+              "<strong>Product Cutouts:</strong> Arrange clean cutouts of dairy &amp; bakery products (Amul milk, curd, ice cream, cakes, biscuits, chocolates) in balanced rows across the center.",
+              "<strong>Highlight Text Boxes:</strong> Add rounded red/blue callout boxes describing available items in readable Bengali typography.",
+              "<strong>Bottom Contact Strip:</strong> Add proprietor name, mobile number, and full shop address on a high-contrast footer bar.",
+              "<strong>Save &amp; Export:</strong> Keep your layered <code>.PSD</code> master file and export a print-ready <strong>JPEG / PDF</strong> for the flex printing press."
+            ],
+            shortcuts: ["CMYK Mode: Flex Printing", "Layer Style > Stroke & Outer Glow"],
+            previewHtml: `
+              <div class="w-full h-56 rounded-xl bg-gradient-to-b from-lime-200 via-yellow-100 to-emerald-800 p-2 flex flex-col items-center justify-between font-bengali border-2 border-red-600">
+                <div class="w-full text-center">
+                  <div class="text-xs font-extrabold text-pink-600 drop-shadow-sm">আইসল্যান্ড</div>
+                  <div class="mx-auto w-36 bg-blue-800 border-2 border-yellow-400 rounded-xl py-1 px-2 shadow">
+                    <div class="text-sm font-black text-white leading-tight">আমূল স্টোর</div>
+                  </div>
+                </div>
+                <div class="w-full bg-red-600 text-white text-[9px] font-semibold text-center rounded px-2 py-0.5">
+                  দুধ, দই, আইসক্রিম ও সমস্ত দ্রব্য পাওয়া যায়
+                </div>
+                <div class="flex gap-1.5 items-center justify-center">
+                  <div class="w-8 h-9 rounded bg-white border border-blue-300 shadow-sm flex items-center justify-center text-[8px] font-bold text-blue-800">Milk</div>
+                  <div class="w-8 h-9 rounded bg-amber-100 border border-amber-300 shadow-sm flex items-center justify-center text-[8px] font-bold text-amber-800">Cake</div>
+                  <div class="w-8 h-9 rounded bg-sky-100 border border-sky-300 shadow-sm flex items-center justify-center text-[8px] font-bold text-sky-800">Curd</div>
+                  <div class="w-8 h-9 rounded bg-pink-100 border border-pink-300 shadow-sm flex items-center justify-center text-[8px] font-bold text-pink-800">Ice</div>
+                </div>
+                <div class="w-full space-y-0.5 text-center">
+                  <div class="bg-pink-600 text-white text-[9px] font-bold rounded-full py-0.5">প্রোঃ- সোমা দাস মহাপাত্র</div>
+                  <div class="bg-yellow-400 text-red-700 text-[9px] font-extrabold rounded py-0.5">📞 97XXXXXX91</div>
+                  <div class="bg-emerald-900 text-white text-[9px] font-bold rounded py-0.5">📍 কালগোড়িয়া • ঝাড়গ্রাম</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 11,
+        shortTitle: "Liquid & Wave Text",
+        title: "Photoshop Assignment – 11: Liquid Drip & WAVE Text Effects",
+        subtitle: "Sculpt glossy 3D dripping text with Liquify and create dynamic curved gradient typography with Text Warp.",
+        tasks: [
+          {
+            name: "Task 1: Liquid Drip Text Effect",
+            originalSteps: [
+              "1. Apply Bevel & Emboss Effect.",
+              "2. Use Liquify."
+            ],
+            addedSteps: [
+              "Type <strong>“liquid”</strong> in a smooth bold script font using bright golden yellow/orange fill.",
+              "Right-click the text layer and select <strong>Rasterize Type</strong>.",
+              "Open <strong>Filter &gt; Liquify</strong>, select the <strong>Forward Warp Tool (W)</strong>, and carefully drag small parts downward from the bottom edges to create natural drips.",
+              "Apply <strong>Layer &gt; Layer Style &gt; Bevel &amp; Emboss</strong> (Gloss Contour), <strong>Satin</strong>, and <strong>Drop Shadow</strong> for a wet, glossy 3D honey/gold look."
+            ],
+            shortcuts: ["Shift + Ctrl + X: Liquify", "Forward Warp Tool (W)"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-white border border-amber-200 flex flex-col items-center justify-center overflow-hidden">
+                <div class="text-5xl font-extrabold italic liquid-text-preview leading-none">
+                  liquid
+                </div>
+                <div class="flex gap-4 -mt-1">
+                  <div class="w-1.5 h-5 rounded-b-full bg-amber-400 shadow"></div>
+                  <div class="w-1.5 h-8 rounded-b-full bg-amber-500 shadow"></div>
+                  <div class="w-1.5 h-4 rounded-b-full bg-amber-400 shadow"></div>
+                  <div class="w-1.5 h-6 rounded-b-full bg-amber-500 shadow"></div>
+                </div>
+              </div>
+            `
+          },
+          {
+            name: "Task 2: WAVE Effect",
+            originalSteps: [
+              "'WAVE' Effect."
+            ],
+            addedSteps: [
+              "Fill the background with a deep dark maroon color (<strong>#3b0a0a</strong>).",
+              "Type <strong>“WAVE”</strong> in a bold serif/display font.",
+              "Open <strong>Layer &gt; Layer Style &gt; Gradient Overlay</strong> (bright pink at bottom to golden yellow at top) and add a thin yellow <strong>Stroke</strong>.",
+              "Click <strong>Create Warped Text</strong>, select <strong>Wave</strong>, and adjust Bend &amp; Horizontal Distortion to curve the letters gracefully."
+            ],
+            shortcuts: ["Layer Style > Gradient Overlay", "Warp Text > Wave"],
+            previewHtml: `
+              <div class="w-full h-48 rounded-xl bg-[#3b0a0a] flex items-center justify-center overflow-hidden">
+                <div class="text-5xl font-black tracking-wider wave-text-preview -rotate-2">
+                  WAVE
+                </div>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    let currentView = 'home';
+
+    // Initialize navigation elements and home grid
+    function initPortal() {
+      const dropdown = document.getElementById('assignment-dropdown');
+      const pillBar = document.getElementById('pill-bar');
+      const mobileList = document.getElementById('mobile-nav-list');
+      const homeGrid = document.getElementById('home-cards-grid');
+
+      // Home pill in quick-jump bar
+      pillBar.innerHTML = `
+        <button id="pill-home" onclick="showView('home')" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition bg-white text-brand-950">
+          Home
+        </button>
+      `;
+
+      assignmentsData.forEach(item => {
+        // Dropdown item
+        dropdown.innerHTML += `
+          <button onclick="showView(${item.id}); closeDropdown();" class="w-full text-left px-4 py-2 text-sm hover:bg-brand-50 hover:text-brand-900 flex items-center justify-between transition">
+            <span class="font-semibold">Assignment ${item.id}</span>
+            <span class="text-xs text-slate-500 truncate ml-2">${item.shortTitle}</span>
+          </button>
+        `;
+
+        // Scrollable Pill Bar item
+        pillBar.innerHTML += `
+          <button id="pill-${item.id}" onclick="showView(${item.id})" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition text-purple-100 hover:bg-brand-800">
+            A${item.id}: ${item.shortTitle}
+          </button>
+        `;
+
+        // Mobile Drawer item
+        mobileList.innerHTML += `
+          <button onclick="showView(${item.id}); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm text-purple-100 hover:bg-brand-800 transition flex items-center justify-between">
+            <span class="font-semibold">Assignment ${item.id}</span>
+            <span class="text-xs text-brand-200">${item.shortTitle}</span>
+          </button>
+        `;
+
+        // Home Page Card
+        homeGrid.innerHTML += `
+          <button onclick="showView(${item.id})" class="text-left group bg-white rounded-2xl p-5 border border-brand-200 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-900 group-hover:bg-brand-800 group-hover:text-white transition">
+                  Assignment ${item.id}
+                </span>
+                <span class="text-xs font-semibold text-slate-400">
+                  ${item.tasks.length} ${item.tasks.length > 1 ? 'Tasks' : 'Task'}
+                </span>
+              </div>
+              <h3 class="font-extrabold text-brand-950 text-base group-hover:text-brand-700 transition">
+                ${item.shortTitle}
+              </h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed line-clamp-2">
+                ${item.subtitle}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-brand-100 text-xs font-bold text-brand-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              Open Instructions <span>→</span>
+            </div>
+          </button>
+        `;
+      });
+    }
+
+    // Switch between Home and Assignment 1–11
+    function showView(viewId) {
+      currentView = viewId;
+      const homeView = document.getElementById('view-home');
+      const detailView = document.getElementById('view-assignment');
+
+      // Reset pill bar styling
+      document.querySelectorAll('#pill-bar button').forEach(btn => {
+        btn.className = "shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition text-purple-100 hover:bg-brand-800";
+      });
+
+      if (viewId === 'home') {
+        homeView.classList.remove('hidden');
+        detailView.classList.add('hidden');
+        document.getElementById('pill-home').className = "shrink-0 px-3 py-1 rounded-full text-xs font-bold transition bg-white text-brand-950";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const data = assignmentsData.find(a => a.id === viewId);
+      if (!data) return;
+
+      homeView.classList.add('hidden');
+      detailView.classList.remove('hidden');
+
+      const activePill = document.getElementById(`pill-${viewId}`);
+      if (activePill) {
+        activePill.className = "shrink-0 px-3 py-1 rounded-full text-xs font-bold transition bg-white text-brand-950";
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      document.getElementById('detail-badge').textContent = `Assignment ${data.id}`;
+      document.getElementById('detail-title').textContent = data.title;
+      document.getElementById('detail-subtitle').textContent = data.subtitle;
+
+      const tasksContainer = document.getElementById('detail-tasks');
+      tasksContainer.innerHTML = data.tasks.map((task, idx) => `
+        <article class="print-only-card bg-white rounded-2xl border border-brand-200 shadow-sm overflow-hidden">
+          <div class="bg-brand-100/70 px-5 py-3.5 border-b border-brand-200 flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-950">
+              ${task.name}
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-brand-800 border border-brand-200">
+              Reference Preview
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left: Visual Reference Mockup -->
+            <div class="lg:col-span-5 space-y-3">
+              ${task.previewHtml}
+              <div class="flex flex-wrap gap-1.5">
+                ${task.shortcuts.map(sc => `
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-900 text-[11px] font-semibold">
+                    ${sc}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Right: Original Points & Added Practical Guide -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  Original Assignment Notes
+                </div>
+                <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+                  ${task.originalSteps.map(step => `<li>${step}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="bg-brand-50 rounded-xl p-4 border border-brand-200">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-800 mb-2 flex items-center gap-1.5">
+                  <span>Step-by-Step Practical Guide</span>
+                </div>
+                <ol class="list-decimal list-inside text-sm text-slate-800 space-y-2 leading-relaxed">
+                  ${task.addedSteps.map(step => `<li>${step}</li>`).join('')}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Prev / Next controls
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      document.getElementById('page-indicator').textContent = `Assignment ${viewId} of 11`;
+
+      prevBtn.disabled = viewId <= 1;
+      prevBtn.onclick = () => showView(viewId - 1);
+
+      nextBtn.disabled = viewId >= 11;
+      nextBtn.onclick = () => showView(viewId + 1);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDropdown() {
+      document.getElementById('assignment-dropdown').classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      document.getElementById('assignment-dropdown').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Close dropdown when clicking outside
+    window.addEventListener('click', (e) => {
+      const dd = document.getElementById('assignment-dropdown');
+      const toggle = document.getElementById('dropdown-toggle');
+      if (dd && toggle && !dd.contains(e.target) && !toggle.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    // Boot portal
+    window.onload = () => {
+      initPortal();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDTP Course – YCTC Habra | Photoshop Assignments</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Hind Siliguri for crisp Bengali text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              950: '#2e1065',
+              900: '#4c1d95',
+              800: '#5b21b6',
+              700: '#6d28d9',
+              600: '#7c3aed',
+              500: '#8b5cf6',
+              200: '#ddd6fe',
+              100: '#ede9fe',
+              50: '#f5f3ff',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar for horizontal assignment pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth fade-in for view transitions */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-card {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+      .print-header-accent {
+        color: #4c1d95 !important;
+        background: #f5f3ff !important;
+        border: 1px solid #ddd6fe !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-brand-200 selection:text-brand-950">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-50 bg-brand-900 text-white shadow-lg border-b border-brand-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo / Title -->
+        <button onclick="showView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 flex items-center justify-center shadow-inner font-extrabold text-lg tracking-tight border border-white/25">
+            Ps
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-sm sm:text-base tracking-wide group-hover:text-brand-200 transition">
+              DDTP COURSE – YCTC HABRA
+            </div>
+            <div class="text-[11px] text-brand-200 font-medium">
+              Adobe Photoshop Practical Manual (Assignments 1–11)
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop Quick Nav -->
+        <div class="hidden md:flex items-center gap-2">
+          <button id="nav-btn-home" onclick="showView('home')" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-brand-900 shadow-sm">
+            Home
+          </button>
+
+          <!-- Assignment Dropdown -->
+          <div class="relative">
+            <button id="dropdown-toggle" onclick="toggleDropdown()" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-brand-800 hover:bg-brand-700 text-white flex items-center gap-1.5 border border-brand-700">
+              <span>Assignments (1–11)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="assignment-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-white text-slate-800 shadow-xl border border-brand-200 py-2 z-50 max-h-96 overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-brand-800 hover:bg-brand-700 text-white focus:outline-none">
+          <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Quick-Jump Pill Bar (Desktop & Tablet) -->
+    <div class="hidden sm:block bg-brand-950/90 border-t border-brand-800">
+      <div id="pill-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-950 border-t border-brand-800 px-4 py-3 space-y-1 max-h-[75vh] overflow-y-auto">
+      <button onclick="showView('home'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-brand-800 transition">
+        Home — Overview
+      </button>
+      <div class="pt-1 pb-1 text-[11px] uppercase tracking-wider text-brand-200 px-3 font-semibold">
+        Select Assignment
+      </div>
+      <div id="mobile-nav-list" class="grid grid-cols-1 gap-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-purple-600 text-white p-6 sm:p-10 shadow-xl">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-fuchsia-400/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-brand-200/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide uppercase">
+            Practical Lab Portal
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            DDTP Course – YCTC Habra<br />
+            <span class="text-brand-200">Adobe Photoshop Practical Assignments</span>
+          </h1>
+          <p class="text-sm sm:text-base text-purple-100 leading-relaxed">
+            Browse all <strong>11 Photoshop practical assignments</strong> with their task points and reference image slots loaded from <code class="px-1.5 py-0.5 rounded bg-white/15 text-white text-xs">img/ass001_1.jpg</code> (automatic fallback to <code class="px-1.5 py-0.5 rounded bg-white/15 text-white text-xs">.png</code>).
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="showView(1)" class="px-5 py-2.5 rounded-xl bg-white text-brand-900 font-bold text-sm hover:bg-brand-100 transition shadow-md">
+              Open Assignment 1 →
+            </button>
+            <button onclick="showView(10)" class="px-5 py-2.5 rounded-xl bg-brand-700/80 border border-white/25 text-white font-semibold text-sm hover:bg-brand-700 transition">
+              Assignment 10 (ass010)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center font-extrabold text-xl">
+            11
+          </div>
+          <div>
+            <div class="text-sm font-bold text-brand-950">Assignments</div>
+            <div class="text-xs text-slate-500">DDTP Course – YCTC Habra</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-extrabold text-xl">
+            20
+          </div>
+          <div>
+            <div class="text-sm font-bold text-brand-950">Image Slots</div>
+            <div class="text-xs text-slate-500">img/ass001_1.jpg – img/ass011_2.jpg (.png fallback)</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-fuchsia-100 text-fuchsia-800 flex items-center justify-center font-extrabold text-sm">
+            JPG/PNG
+          </div>
+          <div>
+            <div class="text-sm font-bold text-brand-950">Auto Fallback Loader</div>
+            <div class="text-xs text-slate-500">Tries .jpg first, then .png, then missing badge</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid of All 11 Assignments -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-brand-950">
+            Browse Assignments (1–11)
+          </h2>
+          <span class="text-xs font-medium text-brand-700 bg-brand-100 px-3 py-1 rounded-full">
+            Click any card to open
+          </span>
+        </div>
+        <div id="home-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSIGNMENT DETAIL VIEW -->
+    <section id="view-assignment" class="hidden fade-in space-y-6">
+      <!-- Assignment Header -->
+      <div class="print-header-accent bg-white rounded-2xl p-5 sm:p-7 border border-brand-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="detail-badge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-brand-900 text-white">
+              Assignment 1
+            </span>
+            <span class="text-xs font-semibold text-brand-700">
+              DDTP Course – YCTC Habra
+            </span>
+          </div>
+          <h1 id="detail-title" class="text-xl sm:text-3xl font-extrabold text-brand-950 tracking-tight">
+            Assignment Title
+          </h1>
+          <p id="detail-subtitle" class="text-sm text-slate-600">
+            Assignment overview
+          </p>
+        </div>
+
+        <div class="no-print flex items-center gap-2 shrink-0">
+          <button onclick="showView('home')" class="px-4 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-900 text-sm font-semibold transition">
+            ← Home
+          </button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-semibold transition shadow-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span>Print This Assignment</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tasks Container -->
+      <div id="detail-tasks" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <div class="no-print flex items-center justify-between pt-2 gap-3">
+        <button id="btn-prev" class="px-4 py-2.5 rounded-xl bg-white border border-brand-200 hover:bg-brand-100 text-brand-900 font-semibold text-sm transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          ← Previous
+        </button>
+        <span id="page-indicator" class="text-xs sm:text-sm font-semibold text-brand-700">
+          1 / 11
+        </span>
+        <button id="btn-next" class="px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-semibold text-sm transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          Next →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox / Modal Preview -->
+  <div id="lightbox-modal" class="no-print hidden fixed inset-0 z-50 bg-brand-950/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl shadow-2xl border border-brand-200 overflow-hidden" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-brand-900 text-white">
+        <div class="min-w-0 pr-4">
+          <div id="lightbox-title" class="text-sm sm:text-base font-extrabold truncate">Preview</div>
+          <div id="lightbox-path" class="text-xs font-mono text-brand-200 truncate">img/ass001_1.jpg</div>
+        </div>
+        <button onclick="closeLightbox()" aria-label="Close Preview" class="px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-700 text-xs font-bold transition shrink-0">
+          Close ✕
+        </button>
+      </div>
+      <div class="bg-brand-50 p-4 sm:p-6 flex items-center justify-center min-h-[260px] max-h-[75vh]">
+        <img id="lightbox-img" src="" alt="" class="max-h-[68vh] w-auto max-w-full object-contain rounded-xl shadow-sm" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="no-print bg-white border-t border-brand-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+      <div class="font-bold text-brand-900">
+        DDTP Course – YCTC Habra | Photoshop Practical Assignment Portal
+      </div>
+      <div class="text-slate-500">
+        Tip: Use <span class="font-semibold text-brand-700">Print This Assignment</span> for clean lab submission sheets.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dataset for Assignments 1–11 matching exact img/assXXX filenames from screenshot
+    const assignmentsData = [
+      {
+        id: 1,
+        shortTitle: "Rainbow & Rain",
+        title: "Photoshop Assignment – 1",
+        subtitle: "Rainbow Effect & Rain Effect",
+        tasks: [
+          {
+            name: "Part 1: Rainbow Effect",
+            code: "ass001_1",
+            points: [
+              "1. Set Any Image.",
+              "2. Apply Rainbow Effect."
+            ]
+          },
+          {
+            name: "Part 2: Rain Effects",
+            code: "ass001_2",
+            points: [
+              "1. Resize Any Image.",
+              "2. Apply Motion Blur.",
+              "3. Create Rain Effect."
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Cadbury & Reflection",
+        title: "Photoshop Assignment – 2",
+        subtitle: "Cadbury Effects & Reflection Effect",
+        tasks: [
+          {
+            name: "Part 1: Cadbury Effects",
+            code: "ass002_1",
+            points: [
+              "1. Apply Bevel & Emboss Effect.",
+              "2. Change Text Style.",
+              "3. Use Layer Via Copy.",
+              "4. Apply Liquify."
+            ]
+          },
+          {
+            name: "Part 2: Reflection Effect",
+            code: "ass002_2",
+            points: [
+              "Set Vertically Image.",
+              "Create Reflection Effect."
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Perspective & 3D Cube",
+        title: "Photoshop Assignment – 3",
+        subtitle: "Perspective Effects & 3D Cube Effects",
+        tasks: [
+          {
+            name: "Part 1: Photoshop Perspective Effects",
+            code: "ass003_1",
+            points: [
+              "1. Set Image Perspective Type.",
+              "2. Apply Pencil Tool.",
+              "3. Use DropShadow Effect."
+            ]
+          },
+          {
+            name: "Part 2: 3D Cube Effects",
+            code: "ass003_2",
+            points: [
+              "Name The Effect as - 'CUBE'",
+              "Using Distort Option.",
+              "Apply Border Style."
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "India Arc & Bengali Tips",
+        title: "Photoshop Assignment – 4",
+        subtitle: "Text Effects (INDIA) & Bengali Poster",
+        tasks: [
+          {
+            name: "Part 1: Text Effects (INDIA)",
+            code: "ass004_1",
+            points: [
+              "Apply Three Gradient Color",
+              "Type The Text Arc Type & Apply Fill Effect"
+            ]
+          },
+          {
+            name: "Part 2: Bengali Health Tips Poster",
+            code: "ass004_2",
+            points: [
+              "1. Using Bengali Font (Bijoy Bangla)"
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "Kurta & Horlicks Ad",
+        title: "Photoshop Assignment – 5",
+        subtitle: "Trendy Styles Kurta & Horlicks Growth PLUS",
+        tasks: [
+          {
+            name: "Part 1: Trendy Styles Kurta Banner",
+            code: "ass005_1",
+            points: [
+              "1. Text Style",
+              "2. Rotate Image & Set one by one.",
+              "3. Apply Border over the Image."
+            ]
+          },
+          {
+            name: "Part 2: Horlicks Growth PLUS Ad",
+            code: "ass005_2",
+            points: [
+              "Type Text Bold Type.",
+              "Draw Custom Shape.",
+              "Use Pen Tool."
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "Lens & BG Change",
+        title: "Photoshop Assignment – 6",
+        subtitle: "Lens Effect & Change Background",
+        tasks: [
+          {
+            name: "Part 1: Lens Effect in Photoshop Canvas",
+            code: "ass006_1",
+            points: [
+              "1. Create Lens Effect in Photoshop Canvas"
+            ]
+          },
+          {
+            name: "Part 2: Change Background & Shadow",
+            code: "ass006_2",
+            points: [
+              "1. How to Change Background",
+              "2. Apply Shadow"
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "Education Banner",
+        title: "Photoshop Assignment – 7",
+        subtitle: "Computer Education Banner",
+        tasks: [
+          {
+            name: "Part 1: Create Banner",
+            code: "ass007",
+            points: [
+              "1. Type Text Different Layer",
+              "2. Use Custom Shape Tool",
+              "3. Set Image over the Circle",
+              "4. All Layer Merge",
+              "5. Create Banner."
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: "A4 Grid & Paste Into",
+        title: "Photoshop Assignment – 8",
+        subtitle: "A4 Passport Photo & Paste Into Text",
+        tasks: [
+          {
+            name: "Part 1: A4 Size Passport Photo",
+            code: "ass008_1",
+            points: [
+              "1. Create A4 Page.",
+              "2. Change Stroke size.",
+              "3. Apply Crop Tool.",
+              "4. Create A4 size Photo."
+            ]
+          },
+          {
+            name: "Part 2: Paste Into Text (YOUTH)",
+            code: "ass008_2",
+            points: [
+              "1. Set Any Image over The Text",
+              "2. Apply Paste Into option"
+            ]
+          }
+        ]
+      },
+      {
+        id: 9,
+        shortTitle: "Blur & Habra Youth",
+        title: "Photoshop Assignment – 9",
+        subtitle: "Blur Text & Banner / Poster Design",
+        tasks: [
+          {
+            name: "Part 1: Blur Text Effect",
+            code: "ass009_1",
+            points: [
+              "1. Apply Blur Effect Any Text"
+            ]
+          },
+          {
+            name: "Part 2: Banner & Poster Design",
+            code: "ass009_2",
+            points: [
+              "1. Use Pen Tool & Custom Shape Tool",
+              "2. Create Banner"
+            ]
+          }
+        ]
+      },
+      {
+        id: 10,
+        shortTitle: "Bengali Flex Banner",
+        title: "Photoshop Assignment – 10",
+        subtitle: "Vertical Bengali Shop Flex Banner",
+        tasks: [
+          {
+            name: "Part 1: Bengali Shop Banner (আইসল্যান্ড আমূল স্টোর)",
+            code: "ass010",
+            points: [
+              "Reference flex banner layout (Bengali typography, product cutouts & contact details)."
+            ]
+          }
+        ]
+      },
+      {
+        id: 11,
+        shortTitle: "Liquid & Wave Text",
+        title: "Photoshop Assignment – 11",
+        subtitle: "Liquid Effect & WAVE Effect",
+        tasks: [
+          {
+            name: "Part 1: Liquid Effect",
+            code: "ass011_1",
+            points: [
+              "1. Apply Bevel & Emboss Effect.",
+              "2. Use Liquify."
+            ]
+          },
+          {
+            name: "Part 2: WAVE Effect",
+            code: "ass011_2",
+            points: [
+              "'WAVE' Effect."
+            ]
+          }
+        ]
+      }
+    ];
+
+    let currentView = 'home';
+
+    // Open lightbox preview for loaded images
+    function openLightbox(src, title, code) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const titleEl = document.getElementById('lightbox-title');
+      const pathEl = document.getElementById('lightbox-path');
+      if (!modal || !img) return;
+      img.src = src;
+      img.alt = title;
+      titleEl.textContent = title;
+      pathEl.textContent = src;
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target && event.target.id !== 'lightbox-modal') return;
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Handle .jpg -> .png -> clean missing-file badge fallback
+    function handleImageError(imgEl, code) {
+      const triedPng = imgEl.dataset.triedPng === 'true';
+      if (!triedPng) {
+        imgEl.dataset.triedPng = 'true';
+        imgEl.src = `img/${code}.png`;
+        return;
+      }
+
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById(`missing-${code}`);
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    // Build image slot markup for each task
+    function renderImageSlot(code, altText) {
+      const safeAlt = altText.replace(/"/g, '&quot;');
+      return `
+        <div class="space-y-2">
+          <div class="relative w-full min-h-[210px] rounded-xl bg-brand-50 border border-brand-200 overflow-hidden flex items-center justify-center p-2">
+            <img
+              src="img/${code}.jpg"
+              alt="${safeAlt}"
+              data-tried-png="false"
+              onerror="handleImageError(this, '${code}')"
+              onclick="openLightbox(this.currentSrc || this.src, '${safeAlt}', '${code}')"
+              class="max-h-72 w-auto max-w-full object-contain rounded-lg cursor-zoom-in hover:scale-[1.01] transition"
+            />
+            <div id="missing-${code}" class="hidden flex-col items-center justify-center text-center p-4 gap-1.5">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-900 text-white">
+                Missing Image File
+              </span>
+              <span class="text-xs font-mono text-brand-900 font-semibold">
+                img/${code}.jpg / img/${code}.png
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-brand-800 font-mono bg-brand-50 border border-brand-200 rounded-lg px-3 py-1.5">
+            <span>img/${code}.jpg / img/${code}.png</span>
+            <span class="font-sans font-semibold text-brand-700">${code.toUpperCase()}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize navigation elements and home grid
+    function initPortal() {
+      const dropdown = document.getElementById('assignment-dropdown');
+      const pillBar = document.getElementById('pill-bar');
+      const mobileList = document.getElementById('mobile-nav-list');
+      const homeGrid = document.getElementById('home-cards-grid');
+
+      pillBar.innerHTML = `
+        <button id="pill-home" onclick="showView('home')" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition bg-white text-brand-950">
+          Home
+        </button>
+      `;
+
+      assignmentsData.forEach(item => {
+        dropdown.innerHTML += `
+          <button onclick="showView(${item.id}); closeDropdown();" class="w-full text-left px-4 py-2 text-sm hover:bg-brand-50 hover:text-brand-900 flex items-center justify-between transition">
+            <span class="font-semibold">Assignment ${item.id}</span>
+            <span class="text-xs text-slate-500 truncate ml-2">${item.shortTitle}</span>
+          </button>
+        `;
+
+        pillBar.innerHTML += `
+          <button id="pill-${item.id}" onclick="showView(${item.id})" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition text-purple-100 hover:bg-brand-800">
+            A${item.id}: ${item.shortTitle}
+          </button>
+        `;
+
+        mobileList.innerHTML += `
+          <button onclick="showView(${item.id}); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm text-purple-100 hover:bg-brand-800 transition flex items-center justify-between">
+            <span class="font-semibold">Assignment ${item.id}</span>
+            <span class="text-xs text-brand-200">${item.shortTitle}</span>
+          </button>
+        `;
+
+        const slotCodes = item.tasks.map(t => `${t.code}.jpg/.png`).join(', ');
+        homeGrid.innerHTML += `
+          <button onclick="showView(${item.id})" class="text-left group bg-white rounded-2xl p-5 border border-brand-200 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-900 group-hover:bg-brand-800 group-hover:text-white transition">
+                  Assignment ${item.id}
+                </span>
+                <span class="text-[11px] font-mono text-brand-700">
+                  ${slotCodes}
+                </span>
+              </div>
+              <h3 class="font-extrabold text-brand-950 text-base group-hover:text-brand-700 transition">
+                ${item.shortTitle}
+              </h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                ${item.subtitle}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-brand-100 text-xs font-bold text-brand-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              View Assignment <span>→</span>
+            </div>
+          </button>
+        `;
+      });
+    }
+
+    // Switch between Home and Assignment 1–11
+    function showView(viewId) {
+      currentView = viewId;
+      const homeView = document.getElementById('view-home');
+      const detailView = document.getElementById('view-assignment');
+
+      document.querySelectorAll('#pill-bar button').forEach(btn => {
+        btn.className = "shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition text-purple-100 hover:bg-brand-800";
+      });
+
+      if (viewId === 'home') {
+        homeView.classList.remove('hidden');
+        detailView.classList.add('hidden');
+        document.getElementById('pill-home').className = "shrink-0 px-3 py-1 rounded-full text-xs font-bold transition bg-white text-brand-950";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const data = assignmentsData.find(a => a.id === viewId);
+      if (!data) return;
+
+      homeView.classList.add('hidden');
+      detailView.classList.remove('hidden');
+
+      const activePill = document.getElementById(`pill-${viewId}`);
+      if (activePill) {
+        activePill.className = "shrink-0 px-3 py-1 rounded-full text-xs font-bold transition bg-white text-brand-950";
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      document.getElementById('detail-badge').textContent = `Assignment ${data.id}`;
+      document.getElementById('detail-title').textContent = data.title;
+      document.getElementById('detail-subtitle').textContent = data.subtitle;
+
+      const tasksContainer = document.getElementById('detail-tasks');
+      tasksContainer.innerHTML = data.tasks.map(task => `
+        <article class="print-only-card bg-white rounded-2xl border border-brand-200 shadow-sm overflow-hidden">
+          <div class="bg-brand-100/70 px-5 py-3.5 border-b border-brand-200 flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-950">
+              ${task.name}
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-white text-brand-800 border border-brand-200">
+              img/${task.code}.jpg / .png
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6">
+              ${renderImageSlot(task.code, task.name)}
+            </div>
+            <div class="lg:col-span-6 bg-brand-50 rounded-xl p-4 border border-brand-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-brand-800 mb-2">
+                Task Points
+              </div>
+              <ul class="text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                ${task.points.map(pt => `<li>${pt}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      document.getElementById('page-indicator').textContent = `Assignment ${viewId} of 11`;
+
+      prevBtn.disabled = viewId <= 1;
+      prevBtn.onclick = () => showView(viewId - 1);
+
+      nextBtn.disabled = viewId >= 11;
+      nextBtn.onclick = () => showView(viewId + 1);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDropdown() {
+      document.getElementById('assignment-dropdown').classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      document.getElementById('assignment-dropdown').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', (e) => {
+      const dd = document.getElementById('assignment-dropdown');
+      const toggle = document.getElementById('dropdown-toggle');
+      if (dd && toggle && !dd.contains(e.target) && !toggle.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    window.onload = () => {
+      initPortal();
+    };
+  </script>
+</body>
+</html>
